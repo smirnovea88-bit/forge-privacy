@@ -1,7 +1,7 @@
 # Forge — Privacy Policy
 
-**Version:** 1.2<br>
-**Effective date:** 17 October 2026<br>
+**Version:** 1.3<br>
+**Effective date:** 4 December 2026<br>
 **Contact:** foreg.app.support26@gmail.com<br>
 **Other languages:** [Русская версия](ru.html)
 
@@ -11,10 +11,12 @@ data Forge handles, why, who receives it, how long it is kept, and what choices 
 ## 1. Summary
 
 - Your workouts, history, exercises, templates and settings stay **on your device**. We do not receive them.
-- An account is **optional**. You need one only for the AI analysis feature (and, in the future, a paid plan).
-- The AI features (analysis and plan generation) are **optional** and work only after you sign in and give a
-  separate consent. When you run one, summary figures of your workouts are sent to our server and on to the AI
-  provider, Anthropic. Your name, email and user ID are not sent to Anthropic.
+- An account is **optional**. It is needed for the Pro payments; the AI features do **not** require one.
+- The AI features (analysis and plan generation) are **optional** and work after a separate consent. In the free
+  Android build they are available **without signing in** — with a local monthly limit on the device (3 successful
+  generations per calendar month, shared between analyses and plans). When you run one, summary figures of your
+  workouts are sent to our server and on to the AI provider, Anthropic. Your name, email and user ID are not sent
+  to Anthropic.
 - We **do not sell** your data, we **do not show ads**, and we **do not use analytics or tracking SDKs**.
 - You can delete your account in the app at any time.
 - A training profile (sex, birth date, experience, goal) is **optional**, is stored **on your device** and, if you
@@ -45,7 +47,9 @@ You can also create an export file in the app; where it is saved and who can rea
 
 ## 3. Account (optional)
 
-If you choose to sign in, you use **Sign in with Google**. We receive from Google:
+An account is **not required**: the workout diary, the AI analysis and the plan generation all work without
+registration and without a Google sign-in. If you choose to sign in (in app versions that offer it, for example
+for the Pro payments), you use **Sign in with Google**. We receive from Google:
 
 - your email address and an internal account identifier;
 - basic profile details that Google includes in the sign-in result (for example, your name and a link to your
@@ -56,8 +60,14 @@ limits. Your sign-in session is kept on your device and is excluded from backup.
 
 ## 4. AI features: analysis and plan generation (optional)
 
-The AI features need an account, an internet connection and your **separate consent** (shown in the app
+The AI features need an internet connection and your **separate consent** (shown in the app
 before the first request). You can withdraw consent at any time on the AI screen.
+
+**Without an account (free Android build).** The AI features work without signing in: your consent is stored
+on your device, and the monthly limit — **3 successful generations per calendar month per device, shared between
+analyses and plan generations** — is counted locally and is not part of the data export. On the server, such
+requests are logged in a de-identified daily journal (no user or device identifiers) to protect the service
+budget. Clearing the app's data or reinstalling resets the local limit.
 
 **What is sent when you request an analysis**
 
@@ -91,16 +101,29 @@ informational and are not medical advice.
 outside the chosen period. Please do not put personal information into names of custom exercises: those names
 are sent as part of the analysis.
 
-**How the request travels.** Your app sends the request to our server (a function hosted at Supabase). The
-server checks your sign-in and consent and forwards the request to **Anthropic** (the Claude model), which
-generates the analysis. The result comes back through our server to your app.
+**How the request travels.** Your app sends the request to our server (a function hosted at Supabase).
+Two scenarios:
+
+- **Without an account (free Android build).** Your consent is checked **on your device** (and withdrawn
+  there too); the server does not verify a sign-in and does not link the request to an account — there is
+  none. Before forwarding the request to **Anthropic** (the Claude model), the server makes a de-identified
+  entry in a daily journal: the date, the request type, the model name — **no user or device identifiers**.
+  The journal protects the service budget; the content of requests never goes into it.
+- **With an account** (published builds, paid access). The server verifies your sign-in and consent (the
+  consent record is stored on the server) and links the request to your account in order to apply usage
+  limits.
+
+In both cases the request goes to **Anthropic**, which generates the analysis. The result comes back through
+our server to your app.
 
 **What we store about it.** We do **not** store the content of your requests or of the answers on our server.
-We store only technical metadata about each request, linked to your account, in order to apply usage limits and
-keep the service working: the time of the request, its type (short analysis, detailed analysis or plan generation), the model name, token
-counts, and the result status or error code. We also store your consent record: the consent version and text
-you accepted, the time you accepted it and, if applicable, the time you withdrew it. The analysis itself
-is saved only on your device.
+We store only technical metadata about a request, in order to apply usage limits and keep the service
+working: the time of the request, its type (short analysis, detailed analysis or plan generation), the model
+name, token counts, and the result status or error code. For a signed-in request this metadata is linked to
+your account; for a guest request it is de-identified (see above). Also — for an account only — we store
+your consent record: the consent version and text you accepted, the time you accepted it and, if applicable,
+the time you withdrew it; in the free Android build the consent is stored on your device. The analysis
+itself is saved only on your device.
 
 **Anthropic.** Anthropic processes the data it receives under its own terms and privacy policy
 (<https://www.anthropic.com/legal/privacy>). We do not control how Anthropic handles data on its side.
@@ -144,8 +167,9 @@ Withdrawing consent does not affect the lawfulness of processing carried out bef
 | AI Plan survey answers | Your device | Until you change them, delete the app data or uninstall the app; they stay when you sign out or delete your account |
 | Last generated AI plan (not yet saved) | Your device | Until you save or discard it, sign out or delete your account |
 | Account data (email, identifier, profile details from Google) | Our server | Until you delete your account |
-| Consent record | Our server | Until you delete your account. Withdrawing consent marks the record as withdrawn (with the time); it does not delete the record |
-| AI request metadata (time, type, model, token counts, status; includes plan-generation requests) | Our server | Until you delete your account |
+| Consent record (for signed-in requests) | Our server | Until you delete your account. Withdrawing consent marks the record as withdrawn (with the time); it does not delete the record. In the free Android build the consent is stored on the device and goes away with the app data |
+| AI request metadata (time, type, model, token counts, status; includes plan-generation requests) | Our server | Signed-in requests: until you delete your account. Guest requests (no account): a de-identified daily journal without identifiers; older entries are removed at the owner's discretion |
+| Local monthly AI limit counter (free Android build) | Your device (a file excluded from backup and device transfer) | Until the app data is cleared or the app is reinstalled |
 | Content of AI requests and answers | Not stored by us | Not applicable (Anthropic's own retention is governed by its terms) |
 
 ## 9. Your rights and choices
@@ -157,7 +181,7 @@ with a data-protection authority. In practice:
 - **Your workout data** is on your device. You can view, edit, delete and export it in the app.
 - **Withdraw AI consent:** AI screen → "Revoke consent". New AI requests stop immediately; analyses saved on your
   device and the usage counters on the server remain until you delete them or your account.
-- **Delete your account:** Settings → Account → "Delete account". Your account record, consent record and AI
+- **Delete your account (accounts only):** Settings → Account → "Delete account". Your account record, consent record and AI
   request metadata are deleted from our server immediately. Data on your device is not affected.
 - **Delete your account without the app, or ask about the data we hold:** write to
   foreg.app.support26@gmail.com from the email address of the Google account. We will verify that the request
@@ -191,6 +215,7 @@ foreg.app.support26@gmail.com
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.3 | 4 December 2026 | Described the guest mode of the free Android build: AI analysis and plan generation work without an account; consent is stored on the device and withdrawn there; the monthly limit of 3 successful generations is local, per device, shared between analyses and plans; server-side guest requests are logged in a de-identified daily journal without identifiers; account sections scoped to versions and accounts where sign-in applies |
 | 1.2 | 17 October 2026 | Described AI Plan generation: the survey answers (days per week, duration, location, split type), goal, experience, sex, age and an 8-week summary of workout history are sent to Anthropic; on-device storage of survey answers and the last generated plan; consent version 2 for plan generation |
 | 1.1 | 10 October 2026 | Added the optional training profile (sex, date of birth, experience, goal): stored on the device, age and the other fields sent with AI requests; the minimum age is now 16 everywhere (previously 13, or 16 in the EEA) |
 | 1.0 | 8 October 2026 | First version |
