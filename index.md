@@ -18,7 +18,7 @@ data Forge handles, why, who receives it, how long it is kept, and what choices 
   workouts are sent to our server and on to the AI provider, Anthropic. Your name, email and user ID are not sent
   to Anthropic.
 - We **do not sell** your data, we **do not show ads**, and we **do not use analytics or tracking SDKs**.
-- You can delete your account in the app at any time.
+- If you have a Forge account, see section 9 for instructions on how to delete it.
 - A training profile (sex, birth date, experience, goal) is **optional**, is stored **on your device** and, if you
   fill it in, is used only to tailor the AI analysis.
 
@@ -104,9 +104,9 @@ are sent as part of the analysis.
 **How the request travels.** Your app sends the request to our server (a function hosted at Supabase).
 Two scenarios:
 
-- **Without an account (free Android build).** Your consent is checked **on your device** (and withdrawn
-  there too); the server does not verify a sign-in and does not link the request to an account — there is
-  none. Before forwarding the request to **Anthropic** (the Claude model), the server makes a de-identified
+- **Without an account (free Android build).** Your consent for the AI features is checked and stored **on
+  your device**; you can withdraw it on the AI screen. The server does not verify a sign-in and does not
+  link the request to an account — there is none. Before forwarding the request to **Anthropic** (the Claude model), the server makes a de-identified
   entry in a daily journal: the date, the request type, the model name — **no user or device identifiers**.
   The journal protects the service budget; the content of requests never goes into it.
 - **With an account** (published builds, paid access). The server verifies your sign-in and consent (the
